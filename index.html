@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abidur Rahman Abid | Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #111;
+            color: #fff;
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background-color: #1a1a1a;
+            border-bottom: 1px solid #333;
+        }
+
+        .logo {
+            color: #00ff66;
+            font-weight: bold;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #00ff66;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 80px 20px 40px 20px;
+        }
+
+        .welcome-tag {
+            background-color: #1e3d2f;
+            color: #00ff66;
+            padding: 6px 15px;
+            font-size: 0.85rem;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .hero h1 span {
+            color: #00ff66;
+        }
+
+        .hero p {
+            color: #aaa;
+            font-size: 1rem;
+            max-width: 500px;
+            margin: 0 auto 30px auto;
+        }
+
+        .btn {
+            background-color: #0056b3;
+            color: #fff;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 5px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #004085;
+        }
+
+        /* Sections */
+        section {
+            padding: 50px 20px;
+            border-bottom: 1px solid #222;
+        }
+
+        h2 {
+            color: #00ff66;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        /* About Section */
+        .about p {
+            max-width: 600px;
+            margin: 0 auto;
+            color: #ccc;
+            font-size: 0.95rem;
+        }
+
+        /* Skills Section */
+        .skills-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .skill-badge {
+            background-color: #222;
+            color: #fff;
+            padding: 8px 20px;
+            border-radius: 20px;
+            border: 1px solid #444;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        /* Contact Section */
+        .contact p {
+            color: #ccc;
+            margin-bottom: 20px;
+        }
+
+        .social-btns {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .social-btn {
+            background-color: #333;
+            color: #fff;
+            padding: 8px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            border: 1px solid #555;
+            transition: background 0.3s;
+        }
+
+        .social-btn:hover {
+            background-color: #444;
+        }
+
+        /* Footer */
+        footer {
+            padding: 20px;
+            font-size: 0.8rem;
+            color: #777;
+            background-color: #0d0d0d;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="logo">ABID EXIS_T</div>
+        <ul>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Skills</a></li>
+            <li><a href="#">Projects</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <span class="welcome-tag">WELCOME TO MY PORTFOLIO</span>
+        <h1>Hi, I'm <span>Abidur Rahman Abid</span></h1>
+        <h3 style="color: #ddd; font-weight: normal; margin-bottom: 15px;">Computer & Communication Engineering Undergraduate</h3>
+        <p>Passionate about building efficient software solutions, exploring modern network technologies, and diving into the world of programming and data-driven systems.</p>
+        <a href="#projects" class="btn">Explore My Work</a>
+    </div>
+
+    <!-- About Section -->
+    <section class="about">
+        <h2>About Me</h2>
+        <p>I am an undergraduate student pursuing my Bachelor of Science in Computer and Communication Engineering (CCE) at International Islamic University Chittagong (IIUC). I have a strong foundation in core programming languages, web development, and engineering principles. I am eager to apply my technical skills to solve real-world problems and continuously grow as a software and network engineering professional.</p>
+    </section>
+
+    <!-- Skills Section -->
+    <section>
+        <h2>My Skills</h2>
+        <div class="skills-container">
+            <div class="skill-badge">C</div>
+            <div class="skill-badge">Python</div>
+            <div class="skill-badge">Java</div>
+            <div class="skill-badge">HTML</div>
+            <div class="skill-badge">CSS</div>
+            <div class="skill-badge">C++</div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <h2>My Projects</h2>
+        <a href="https://github.com" target="_blank" class="btn">View GitHub</a>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact">
+        <h2>Contact Me</h2>
+        <p>Email: e261010@ugrad.iiuc.ac.bd</p>
+        <div class="social-btns">
+            <a href="#" class="social-btn">GitHub</a>
+            <a href="#" class="social-btn">LinkedIn</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        © 2026 Abidur Rahman Abid. All Rights Reserved.
+    </footer>
+
+</body>
+</html>
