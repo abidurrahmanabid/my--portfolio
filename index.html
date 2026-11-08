@@ -9,14 +9,15 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: Arial, sans-serif;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
         body {
-            background-color: #111;
-            color: #fff;
+            background-color: #f8fafc;
+            color: #334155;
             text-align: center;
             line-height: 1.6;
+            min-height: 100vh;
         }
 
         /* Navbar */
@@ -25,14 +26,18 @@
             justify-content: space-between;
             align-items: center;
             padding: 20px 50px;
-            background-color: #1a1a1a;
-            border-bottom: 1px solid #333;
+            background-color: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
         }
 
         .logo {
-            color: #00ff66;
+            color: #0f172a;
             font-weight: bold;
-            font-size: 1.2rem;
+            font-size: 1.4rem;
             letter-spacing: 1px;
         }
 
@@ -43,109 +48,169 @@
         }
 
         nav ul li a {
-            color: #fff;
+            color: #64748b;
             text-decoration: none;
             font-size: 0.95rem;
-            transition: color 0.3s;
+            font-weight: 500;
+            transition: color 0.3s ease;
         }
 
         nav ul li a:hover {
-            color: #00ff66;
+            color: #2563eb;
         }
 
         /* Hero Section */
         .hero {
-            padding: 80px 20px 40px 20px;
+            padding: 90px 20px 60px 20px;
+            background-color: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
         }
 
         .welcome-tag {
-            background-color: #1e3d2f;
-            color: #00ff66;
-            padding: 6px 15px;
+            background-color: #eff6ff;
+            color: #2563eb;
+            padding: 8px 18px;
             font-size: 0.85rem;
             border-radius: 20px;
+            border: 1px solid #dbeafe;
             display: inline-block;
             margin-bottom: 20px;
-            font-weight: bold;
+            font-weight: 600;
+            letter-spacing: 0.5px;
         }
 
         .hero h1 {
-            font-size: 2.5rem;
+            font-size: 3rem;
             margin-bottom: 15px;
-            color: #fff;
+            color: #0f172a;
         }
 
         .hero h1 span {
-            color: #00ff66;
+            color: #2563eb;
         }
 
         .hero p {
-            color: #aaa;
-            font-size: 1rem;
-            max-width: 500px;
+            color: #64748b;
+            font-size: 1.05rem;
+            max-width: 600px;
             margin: 0 auto 30px auto;
         }
 
         .btn {
-            background-color: #0056b3;
-            color: #fff;
-            padding: 10px 25px;
+            background-color: #2563eb;
+            color: #ffffff;
+            padding: 12px 28px;
             border: none;
-            border-radius: 5px;
+            border-radius: 6px;
             font-size: 0.95rem;
+            font-weight: 600;
             cursor: pointer;
             text-decoration: none;
             display: inline-block;
-            transition: background 0.3s;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(37, 99, 235, 0.2);
         }
 
         .btn:hover {
-            background-color: #004085;
+            background-color: #1d4ed8;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(37, 99, 235, 0.3);
         }
 
         /* Sections */
         section {
-            padding: 50px 20px;
-            border-bottom: 1px solid #222;
+            padding: 60px 20px;
+            border-bottom: 1px solid #e2e8f0;
         }
 
         h2 {
-            color: #00ff66;
-            font-size: 1.8rem;
-            margin-bottom: 20px;
+            color: #0f172a;
+            font-size: 2rem;
+            margin-bottom: 25px;
+            letter-spacing: 0.5px;
         }
 
         /* About Section */
         .about p {
-            max-width: 600px;
+            max-width: 700px;
             margin: 0 auto;
-            color: #ccc;
+            color: #475569;
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        /* Education & Cards Layout */
+        .card-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .info-card {
+            background-color: #ffffff;
+            padding: 25px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            width: 100%;
+            max-width: 420px;
+            text-align: left;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .info-card h3 {
+            color: #0f172a;
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+
+        .info-card h4 {
+            color: #2563eb;
             font-size: 0.95rem;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .info-card p {
+            color: #475569;
+            font-size: 0.9rem;
         }
 
         /* Skills Section */
         .skills-container {
             display: flex;
             justify-content: center;
-            gap: 15px;
+            gap: 12px;
             flex-wrap: wrap;
-            margin-top: 15px;
+            max-width: 700px;
+            margin: 0 auto;
         }
 
         .skill-badge {
-            background-color: #222;
-            color: #fff;
+            background-color: #ffffff;
+            color: #1e293b;
             padding: 8px 20px;
-            border-radius: 20px;
-            border: 1px solid #444;
-            font-weight: bold;
+            border-radius: 25px;
+            border: 1px solid #cbd5e1;
+            font-weight: 600;
             font-size: 0.9rem;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .skill-badge:hover {
+            border-color: #2563eb;
+            color: #2563eb;
+            transform: translateY(-2px);
         }
 
         /* Contact Section */
         .contact p {
-            color: #ccc;
-            margin-bottom: 20px;
+            color: #475569;
+            margin-bottom: 25px;
+            font-size: 1.05rem;
         }
 
         .social-btns {
@@ -155,26 +220,31 @@
         }
 
         .social-btn {
-            background-color: #333;
-            color: #fff;
-            padding: 8px 20px;
-            border-radius: 5px;
+            background-color: #ffffff;
+            color: #1e293b;
+            padding: 10px 25px;
+            border-radius: 6px;
             text-decoration: none;
-            font-size: 0.9rem;
-            border: 1px solid #555;
-            transition: background 0.3s;
+            font-weight: 500;
+            font-size: 0.95rem;
+            border: 1px solid #cbd5e1;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
         }
 
         .social-btn:hover {
-            background-color: #444;
+            background-color: #2563eb;
+            color: #ffffff;
+            border-color: #2563eb;
         }
 
         /* Footer */
         footer {
-            padding: 20px;
-            font-size: 0.8rem;
-            color: #777;
-            background-color: #0d0d0d;
+            padding: 25px;
+            font-size: 0.85rem;
+            color: #94a3b8;
+            background-color: #f1f5f9;
+            border-top: 1px solid #e2e8f0;
         }
     </style>
 </head>
@@ -182,12 +252,13 @@
 
     <!-- Navbar -->
     <nav>
-        <div class="logo">ABID EXIS_T</div>
+        <div class="logo">ABID</div>
         <ul>
-            <li><a href="#">About</a></li>
-            <li><a href="#">Skills</a></li>
-            <li><a href="#">Projects</a></li>
-            <li><a href="#">Contact</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
         </ul>
     </nav>
 
@@ -195,43 +266,62 @@
     <div class="hero">
         <span class="welcome-tag">WELCOME TO MY PORTFOLIO</span>
         <h1>Hi, I'm <span>Abidur Rahman Abid</span></h1>
-        <h3 style="color: #ddd; font-weight: normal; margin-bottom: 15px;">Computer & Communication Engineering Undergraduate</h3>
+        <h3 style="color: #475569; font-weight: 400; margin-bottom: 20px; font-size: 1.1rem;">Computer & Communication Engineering Undergraduate</h3>
         <p>Passionate about building efficient software solutions, exploring modern network technologies, and diving into the world of programming and data-driven systems.</p>
         <a href="#projects" class="btn">Explore My Work</a>
     </div>
 
     <!-- About Section -->
-    <section class="about">
+    <section id="about" class="about">
         <h2>About Me</h2>
         <p>I am an undergraduate student pursuing my Bachelor of Science in Computer and Communication Engineering (CCE) at International Islamic University Chittagong (IIUC). I have a strong foundation in core programming languages, web development, and engineering principles. I am eager to apply my technical skills to solve real-world problems and continuously grow as a software and network engineering professional.</p>
     </section>
 
+    <!-- Education Section (Newly Added) -->
+    <section id="education">
+        <h2>Education</h2>
+        <div class="card-container">
+            <div class="info-card">
+                <h3>B.Sc. in Computer & Communication Engineering</h3>
+                <h4>International Islamic University Chittagong (IIUC)</h4>
+                <p>Currently studying core engineering courses, programming structures, algorithms, and networking labs.</p>
+            </div>
+            <div class="info-card">
+                <h3>Technical & Academic Focus</h3>
+                <h4>Software & Network Engineering</h4>
+                <p>Building foundational expertise in C, Python, Java, web development, and modern system architectures.</p>
+            </div>
+        </div>
+    </section>
+
     <!-- Skills Section -->
-    <section>
+    <section id="skills">
         <h2>My Skills</h2>
         <div class="skills-container">
-            <div class="skill-badge">C</div>
+            <div class="skill-badge">C Programming</div>
             <div class="skill-badge">Python</div>
             <div class="skill-badge">Java</div>
-            <div class="skill-badge">HTML</div>
-            <div class="skill-badge">CSS</div>
-            <div class="skill-badge">C++</div>
+            <div class="skill-badge">HTML5</div>
+            <div class="skill-badge">CSS3</div>
+            <div class="skill-badge">Problem Solving</div>
+            <div class="skill-badge">Networking Basics</div>
         </div>
     </section>
 
     <!-- Projects Section -->
     <section id="projects">
         <h2>My Projects</h2>
-        <a href="https://github.com" target="_blank" class="btn">View GitHub</a>
+        <p style="color: #64748b; margin-bottom: 20px;">Check out my code repositories and development work on GitHub.</p>
+        <a href="https://github.com/abidurrahmanabid/my-portfolio" target="_blank" class="btn">View GitHub Repository</a>
     </section>
 
     <!-- Contact Section -->
-    <section class="contact">
+    <section id="contact" class="contact">
         <h2>Contact Me</h2>
         <p>Email: e261010@ugrad.iiuc.ac.bd</p>
         <div class="social-btns">
-            <a href="#" class="social-btn">GitHub</a>
-            <a href="#" class="social-btn">LinkedIn</a>
+            <a href="https://github.com/abidurrahmanabid" target="_blank" class="social-btn">GitHub</a>
+            <a href="https://linkedin.com" target="_blank" class="social-btn">LinkedIn</a>
         </div>
     </section>
 
