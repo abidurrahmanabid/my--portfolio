@@ -10,6 +10,7 @@
             padding: 0;
             box-sizing: border-box;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
         }
 
         body {
@@ -158,6 +159,12 @@
             max-width: 420px;
             text-align: left;
             box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
         }
 
         .info-card h3 {
@@ -206,11 +213,66 @@
             transform: translateY(-2px);
         }
 
+        /* Project Filter Buttons (JavaScript Powered) */
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background-color: #ffffff;
+            color: #475569;
+            padding: 8px 18px;
+            border: 1px solid #cbd5e1;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background-color: #2563eb;
+            color: #ffffff;
+            border-color: #2563eb;
+        }
+
+        .project-tag {
+            display: inline-block;
+            background-color: #eff6ff;
+            color: #2563eb;
+            font-size: 0.75rem;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
         /* Contact Section */
         .contact p {
             color: #475569;
-            margin-bottom: 25px;
+            margin-bottom: 15px;
             font-size: 1.05rem;
+        }
+
+        .copy-btn {
+            background-color: #eff6ff;
+            color: #2563eb;
+            border: 1px solid #bfdbfe;
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 25px;
+            transition: all 0.2s ease;
+        }
+
+        .copy-btn:hover {
+            background-color: #dbeafe;
         }
 
         .social-btns {
@@ -277,7 +339,7 @@
         <p>I am an undergraduate student pursuing my Bachelor of Science in Computer and Communication Engineering (CCE) at International Islamic University Chittagong (IIUC). I have a strong foundation in core programming languages, web development, and engineering principles. I am eager to apply my technical skills to solve real-world problems and continuously grow as a software and network engineering professional.</p>
     </section>
 
-    <!-- Education Section (Newly Added) -->
+    <!-- Education Section -->
     <section id="education">
         <h2>Education</h2>
         <div class="card-container">
@@ -303,22 +365,52 @@
             <div class="skill-badge">Java</div>
             <div class="skill-badge">HTML5</div>
             <div class="skill-badge">CSS3</div>
+            <div class="skill-badge">JavaScript</div>
             <div class="skill-badge">Problem Solving</div>
             <div class="skill-badge">Networking Basics</div>
         </div>
     </section>
 
-    <!-- Projects Section -->
+    <!-- Projects Section (Dynamic JavaScript Filtering) -->
     <section id="projects">
         <h2>My Projects</h2>
-        <p style="color: #64748b; margin-bottom: 20px;">Check out my code repositories and development work on GitHub.</p>
-        <a href="https://github.com/abidurrahmanabid/my-portfolio" target="_blank" class="btn">View GitHub Repository</a>
+        <p style="color: #64748b; margin-bottom: 20px;">Filter my academic and development projects by category:</p>
+        
+        <!-- Filter Buttons -->
+        <div class="filter-buttons">
+            <button class="filter-btn active" onclick="filterProjects('all', this)">All Projects</button>
+            <button class="filter-btn" onclick="filterProjects('web', this)">Web Development</button>
+            <button class="filter-btn" onclick="filterProjects('programming', this)">Core Programming</button>
+        </div>
+
+        <!-- Dynamic Project Cards Container -->
+        <div class="card-container" id="project-list">
+            <div class="info-card project-item" data-category="web">
+                <h3>Personal Portfolio Website</h3>
+                <h4>HTML5 • CSS3 • JavaScript</h4>
+                <p>A responsive, clean light-theme portfolio website deployed via GitHub Pages with interactive project filtering.</p>
+                <span class="project-tag">Web Development</span>
+            </div>
+
+            <div class="info-card project-item" data-category="programming">
+                <h3>Competitive Programming Solutions</h3>
+                <h4>C & Object-Oriented Java</h4>
+                <p>Structured algorithmic problem-solving implementations developed for university labs and inter-semester contests.</p>
+                <span class="project-tag">Core Programming</span>
+            </div>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <a href="https://github.com/abidurrahmanabid/my-portfolio" target="_blank" class="btn">View GitHub Repository</a>
+        </div>
     </section>
 
     <!-- Contact Section -->
     <section id="contact" class="contact">
         <h2>Contact Me</h2>
-        <p>Email: e261010@ugrad.iiuc.ac.bd</p>
+        <p id="email-text">Email: e261010@ugrad.iiuc.ac.bd</p>
+        <button class="copy-btn" onclick="copyEmail()">Copy Email Address</button>
+        
         <div class="social-btns">
             <a href="https://github.com/abidurrahmanabid" target="_blank" class="social-btn">GitHub</a>
             <a href="https://linkedin.com" target="_blank" class="social-btn">LinkedIn</a>
@@ -329,6 +421,40 @@
     <footer>
         © 2026 Abidur Rahman Abid. All Rights Reserved.
     </footer>
+
+    <!-- JavaScript Section -->
+    <script>
+        // 1. Function to Filter Projects Dynamically
+        function filterProjects(category, buttonElement) {
+            // Update active button styling
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            buttonElement.classList.add('active');
+
+            // Show or hide project cards based on selected category
+            const projects = document.querySelectorAll('.project-item');
+            projects.forEach(project => {
+                const projectCategory = project.getAttribute('data-category');
+                if (category === 'all' || projectCategory === category) {
+                    project.style.display = 'block';
+                } else {
+                    project.style.display = 'none';
+                }
+            });
+        }
+
+        // 2. Function to Copy Email to Clipboard
+        function copyEmail() {
+            const email = "e261010@ugrad.iiuc.ac.bd";
+            navigator.clipboard.writeText(email).then(() => {
+                const copyBtn = document.querySelector('.copy-btn');
+                copyBtn.innerText = "Copied! ✓";
+                setTimeout(() => {
+                    copyBtn.innerText = "Copy Email Address";
+                }, 2000);
+            });
+        }
+    </script>
 
 </body>
 </html>
